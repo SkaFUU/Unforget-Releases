@@ -5,100 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unforget Server – für NAS und Linux, ohne Cloud</title>
 <meta name="description" content="Der Unforget Server für deinen Linux-Rechner, Proxmox oder ein NAS mit Linux-Containern: Fotos, Videos und Dokumente der ganzen Familie an einem Ort, ein Konto je Person, Freigaben im Windows-Explorer – ohne Cloud.">
+<meta name="theme-color" content="#16213d">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://skafuu.github.io/Unforget-Releases/server.html">
 <link rel="alternate" hreflang="de" href="https://skafuu.github.io/Unforget-Releases/server-de.html">
-<meta name="theme-color" content="#16213d">
-<link rel="stylesheet" href="site.css?v=0.4.0b">
+<link rel="stylesheet" href="site.css?v=0.4.0c">
 </head>
 <body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
 <header><div class="wrap">
   <a class="name" href="de.html"><img src="icon.svg" alt="" width="34" height="34">Unforget</a>
-  <nav><b class="page">Unforget Server</b><span><a href="server.html" hreflang="en" lang="en">EN</a> · <b>DE</b></span></nav>
+  <nav><a class="pg" href="#tour">Rundgang</a><a class="pg" href="#install">Installieren</a><a class="pg" href="#security">Sicherheit</a><a class="pg" href="de.html">Startseite</a><span class="lang"><a href="server.html" hreflang="en" lang="en">EN</a> · <b>DE</b></span></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <h1>Unforget Server –<br><span>für NAS und Linux.</span></h1>
-  <p class="lead">Deine Fotos, Videos und Dokumente an einem Ort – auf Handy, PC und eigenem Server. Ohne Cloud. Der Unforget Server läuft auf einem Linux-Rechner, Proxmox oder einem NAS mit Linux-Containern: für die ganze Familie, mit eigenen Konten und Freigaben.</p>
+  <p class="kicker">Kostenlos · ohne Cloud · Debian 12 · Proxmox · NAS mit Linux</p>
+  <h1>Unforget Server.<br><span>Für NAS und Linux.</span></h1>
+  <p class="lead">Deine Fotos, Videos und Dokumente an einem Ort – auf Handy, PC und eigenem Server. Ohne Cloud. Für die ganze Familie, mit eigenen Konten und Freigaben.</p>
   <div class="btns" id="dl" data-page="server">
-    <a class="btn main" data-os="linux" href="https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/unforget-server-linux-x64.tar.gz">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM4 19h16v2H4z"/></svg>
-      <span>Linux-Server<small>Version 0.4.0 · Debian 12 · x64</small></span></a>
-    <a class="btn" data-os="android" href="https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/Unforget-0.4.0-arm64.apk">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3h-2v-3h-4v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1v7H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zm15 0h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1zM7.3 3.6l.9-.5 1.2 2A6 6 0 0 1 12 4.5a6 6 0 0 1 2.6.6l1.2-2 .9.5-1.2 2A5 5 0 0 1 18 8H6a5 5 0 0 1 2.5-2.4zM9.5 6.5a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zm5 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2z"/></svg>
-      <span>Android<small>APK 0.4.0 · bald im Play Store</small></span></a>
-    <a class="btn" data-os="win" href="https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/Unforget-Setup-0.4.0.exe">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
-      <span>Windows<small>Version 0.4.0 · Windows 10/11</small></span></a>
+    <a class="btn main" data-os="linux" href="https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/unforget-server-linux-x64.tar.gz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17l-5.5-5.5 1.4-1.4 4.1 4.1V3zM4 19h16v2H4z"/></svg><span>Linux-Server<small>Version 0.4.0 · Debian 12 · x64</small></span></a>
+    <a class="btn" data-os="android" href="https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/Unforget-0.4.0-arm64.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3h-2v-3h-4v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1v7H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zm15 0h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1zM7.3 3.6l.9-.5 1.2 2A6 6 0 0 1 12 4.5a6 6 0 0 1 2.6.6l1.2-2 .9.5-1.2 2A5 5 0 0 1 18 8H6a5 5 0 0 1 2.5-2.4zM9.5 6.5a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zm5 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2z"/></svg><span>Android<small>APK 0.4.0 · Play Store folgt</small></span></a>
+    <a class="btn" data-os="win" href="https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/Unforget-Setup-0.4.0.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span>Windows<small>Version 0.4.0 · Windows 10/11</small></span></a>
   </div>
-  <p class="dl-hint" id="dlHint" hidden>Passend zu deinem Gerät vorne – alle anderen gibt es gleich daneben.</p>
-  <ul class="trust"><li>Nur im eigenen Netz</li><li>Kein Konto bei uns</li><li>Kein Abo</li></ul>
+  <p class="dl-hint" id="dlHint" hidden>Passend zu deinem Gerät vorne – alle anderen gleich daneben.</p>
+  <div class="hero-shot"><figure class="pic"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/de/s-fotos-dunkel.webp?v=0.4.0"><source media="(prefers-color-scheme: dark)" srcset="img/de/s-fotos-dunkel.jpg?v=0.4.0"><source type="image/webp" srcset="img/de/s-fotos-hell.webp?v=0.4.0"><img src="img/de/s-fotos-hell.jpg?v=0.4.0" alt="Unforget Server im Browser: Fotos nach Monaten (Testbilder)" width="1280" height="800" fetchpriority="high" decoding="async"></picture></figure></div>
 </div></section>
 
-<main class="wrap">
-  <h2>So funktioniert’s</h2>
+<main class="wrap" id="main">
+  <ul class="chips"><li>Konten</li><li>Freigaben</li><li>Windows-Explorer</li><li>Browser</li><li>Gesichter</li><li>Inhaltssuche</li><li>Texterkennung</li><li>Proxmox</li></ul>
+
+  <section class="part" id="tour">
+    <h2>Ein Server. <b>Die ganze Familie.</b></h2>
+    <p class="intro">Der Unforget Server übernimmt, was sonst der PC macht – und bringt Konten und Freigaben mit.</p>
+    <div class="tour">
+    <div class="row">
+      <div class="txt"><p class="eyebrow">Konten & Freigaben</p><h3>Ein Konto je Person. <b>Freigaben mit Rechten.</b></h3><p>Jede Person sichert ihr Handy auf den Server und sieht ihre eigenen Fotos. Gemeinsames teilt ihr über Freigaben – auch als Netzlaufwerk im Windows-Explorer, mit demselben Passwort.</p><ul><li><b>Lesen oder schreiben.</b> Rechte je Freigabe und Konto, mit Papierkorb.</li><li><b>Freigaben sind optional.</b> <code>sh install.sh</code> installiert nur den Server, <code>--nas</code> richtet die Freigaben dazu ein.</li></ul></div>
+      <figure class="pic"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/de/s-benutzer-dunkel.webp?v=0.4.0"><source media="(prefers-color-scheme: dark)" srcset="img/de/s-benutzer-dunkel.jpg?v=0.4.0"><source type="image/webp" srcset="img/de/s-benutzer-hell.webp?v=0.4.0"><img src="img/de/s-benutzer-hell.jpg?v=0.4.0" alt="Benutzer am Server: zwei Testkonten" width="1280" height="800" loading="lazy" decoding="async"></picture></figure>
+    </div>
+    <div class="row flip">
+      <div class="txt"><p class="eyebrow">Der Server rechnet</p><h3>Gesichter, Inhalte, Texte. <b>Auch nachts.</b></h3><p>Gesichtserkennung, Inhaltssuche und Texterkennung laufen auf dem Server – ohne dass ein PC laufen muss.</p><ul><li><b>Im Browser oder mit der App.</b> Anmeldung im Browser oder Unforget für Windows mit dem Umschalter „Dieser PC · Server“.</li><li><b>Umzug vom PC.</b> Eine bestehende Bibliothek ziehst du mit Namen und Alben auf den Server um.</li></ul></div>
+      <figure class="pic"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/de/d-suche-dunkel.webp?v=0.4.0"><source media="(prefers-color-scheme: dark)" srcset="img/de/d-suche-dunkel.jpg?v=0.4.0"><source type="image/webp" srcset="img/de/d-suche-hell.webp?v=0.4.0"><img src="img/de/d-suche-hell.jpg?v=0.4.0" alt="Suche nach „Gletscher“ (Testbilder)" width="1280" height="800" loading="lazy" decoding="async"></picture></figure>
+    </div>
+    <div class="row">
+      <div class="txt"><p class="eyebrow">Dateien</p><h3>Dateien des Servers. <b>Direkt ansehen.</b></h3><p>Fotos, Videos, PDF und Text in den Ordnern des Servers ansehen, mit Vorschaubildern – im Browser, in der Windows-App und am Handy. Textdateien lassen sich bearbeiten.</p><ul><li><b>Rechte gelten überall.</b> Jede Person sieht nur, was ihre Freigaben erlauben.</li></ul></div>
+      <figure class="pic"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/de/d-dateien-dunkel.webp?v=0.4.0"><source media="(prefers-color-scheme: dark)" srcset="img/de/d-dateien-dunkel.jpg?v=0.4.0"><source type="image/webp" srcset="img/de/d-dateien-hell.webp?v=0.4.0"><img src="img/de/d-dateien-hell.jpg?v=0.4.0" alt="Dateien: Ordner mit Fotos und Video (Testdaten)" width="1280" height="800" loading="lazy" decoding="async"></picture></figure>
+    </div>
+    <div class="row flip phone-pic">
+      <div class="txt"><p class="eyebrow">Handys</p><h3>Handys sichern. <b>Direkt auf den Server.</b></h3><p>Jede Person meldet sich an, öffnet „Handy verbinden …“ und scannt den Code am Handy. Neue Fotos und gewählte Ordner kommen dann von selbst – im eigenen WLAN, verschlüsselt.</p><ul><li><b>Platz schaffen.</b> Was nachweislich am Server liegt, kann vom Handy weg – 30 Tage im Papierkorb zurückholbar.</li></ul></div>
+      <figure class="pic phone"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/de/p-fotos-dunkel.webp?v=0.4.0"><source media="(prefers-color-scheme: dark)" srcset="img/de/p-fotos-dunkel.jpg?v=0.4.0"><source type="image/webp" srcset="img/de/p-fotos-hell.webp?v=0.4.0"><img src="img/de/p-fotos-hell.jpg?v=0.4.0" alt="Unforget am Handy: Fotos nach Monaten (Testbilder)" width="648" height="1440" loading="lazy" decoding="async"></picture></figure>
+    </div>
+    </div>
+  </section>
+
+  <section class="part" id="how">
+    <h2>So funktioniert’s</h2>
   <ol class="steps">
-    <li><b>Handy-App installieren.</b><br>Unforget für Android auf jedes Handy der Familie – Galerie, Dokumente und Dateien gehen sofort.</li>
-    <li><b>Server einrichten.</b><br>Linux-Paket installieren, im Browser ein Konto je Person anlegen (Anleitung unten).</li>
-    <li><b>Koppeln.</b><br>Jede Person meldet sich am Server an, öffnet „Handy verbinden …“ und scannt den Code am Handy unter „Sichern“.</li>
+    <li><b>Server installieren.</b><br>Linux-Paket laden und installieren – der Befehl steht unten zum Kopieren.</li>
+    <li><b>Konten anlegen.</b><br>Im Browser einrichten: Foto-Ordner hinzufügen, ein Konto je Person.</li>
+    <li><b>Handys koppeln.</b><br>Jede Person installiert Unforget am Handy, meldet sich am Server an und scannt den Code unter „Sichern“.</li>
   </ol>
+  </section>
 
-  <h2>Was du bekommst</h2>
-  <div class="feat">
-    <div><h3>Ein Konto je Person</h3><p>Jede Person sichert ihr Handy auf den Server und sieht ihre eigenen Fotos. Was ihr gemeinsam habt, teilt ihr über Freigaben.</p></div>
-    <div><h3>Freigaben im Windows-Explorer</h3><p>Ordner unter <code>/srv</code> als Netzlaufwerk (Samba), mit Rechten zum Lesen oder Schreiben und Papierkorb – mit demselben Passwort wie in Unforget.</p></div>
-    <div><h3>Der Server rechnet</h3><p>Gesichter, Inhaltssuche und Texterkennung laufen auf dem Server – auch nachts, ohne dass ein PC laufen muss.</p></div>
-    <div><h3>Im Browser oder mit der App</h3><p>Bedienung im Browser mit Anmeldung, oder in Unforget für Windows mit dem Umschalter „Dieser PC · Server“. Eine bestehende Bibliothek ziehst du mit Namen und Alben vom PC auf den Server um.</p></div>
-    <div><h3>Dateien direkt ansehen</h3><p>Fotos, Videos, PDF und Text in den Ordnern des Servers ansehen, mit Vorschaubildern – im Browser, in der Windows-App und am Handy. Textdateien lassen sich bearbeiten.</p></div>
-    <div><h3>Handys sichern auf den Server</h3><p>Jedes Handy sichert neue Fotos und gewählte Ordner automatisch auf den Server – im eigenen WLAN, verschlüsselt, ohne dass ein PC laufen muss.</p></div>
-  </div>
-
-  <p class="shot-wide"><img src="img/de/server.jpg?v=0.4.0" alt="Unforget Server im Browser: Fotos nach Monaten" loading="lazy" decoding="async" width="1280" height="800"></p>
-
-  <h2>Was du brauchst</h2>
-  <div class="dl">
-    <ul>
-      <li>Debian 12 auf x64, z. B. ein unprivilegierter Proxmox-LXC mit 4 Kernen, 4–8 GB RAM und 20 GB Platz.</li>
-      <li>Foto-Ordner und Freigaben liegen unter <code>/srv</code>; Laufwerke oder ZFS-Datasets hängst du dort ein.</li>
-      <li>Fertige NAS-Geräte ohne Linux-Container laufen nicht als Unforget-Server – am Handy kannst du sie aber als Netzlaufwerk einbinden.</li>
-    </ul>
-    <p class="note">Der Server antwortet nur Adressen aus dem eigenen Netz oder VPN. Gib ihn nicht per Portfreigabe ins Internet frei – für unterwegs nimmst du dein VPN (z. B. WireGuard).</p>
-  </div>
-
-  <h2>Installieren</h2>
-  <div class="dl">
-    <h3>1. Paket laden und installieren (als root im Container)</h3>
-<pre><code>wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/unforget-server-linux-x64.tar.gz
-sha256sum unforget-server-linux-x64.tar.gz   # muss passen, siehe unten
+  <section class="part" id="install">
+    <h2>Installieren</h2>
+    <div class="dl">
+      <h3>Was du brauchst</h3>
+      <ul><li>Debian 12 auf x64, z. B. ein unprivilegierter Proxmox-LXC mit 4 Kernen, 4–8 GB RAM und 20 GB Platz.</li><li>Foto-Ordner und Freigaben liegen unter <code>/srv</code>; Laufwerke oder ZFS-Datasets hängst du dort ein.</li><li>Fertige NAS-Geräte ohne Linux-Container laufen nicht als Unforget Server – am Handy kannst du sie aber als Netzlaufwerk einbinden.</li></ul>
+      <p class="note">Der Server antwortet nur Adressen aus dem eigenen Netz oder VPN. Gib ihn nicht per Portfreigabe ins Internet frei – für unterwegs nimmst du dein VPN (z. B. WireGuard).</p>
+    </div>
+    <div class="dl">
+      <h3>1. Paket laden, prüfen und installieren (als root im Container)</h3>
+      <div class="codebox"><pre><code>wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/unforget-server-linux-x64.tar.gz
+echo "bfe837cf4ebc621391976dce52f1e15457e33ad0a3215a9cb5ced156d6fabbd3  unforget-server-linux-x64.tar.gz" | sha256sum -c
 tar xzf unforget-server-linux-x64.tar.gz &amp;&amp; cd unforget-server-*
-sh install.sh          # nur Server
-sh install.sh --nas    # oder: Server und Freigaben im Windows-Explorer</code></pre>
-    <p class="note">SHA-256 von Version 0.4.0: <code>bfe837cf4ebc621391976dce52f1e15457e33ad0a3215a9cb5ced156d6fabbd3</code></p>
-    <p>Zeitzone prüfen: <code>timedatectl set-timezone Europe/Vienna</code> – sonst sind Aufnahmezeiten von Videos versetzt.</p>
-  </div>
-  <div class="dl">
-    <h3>2. Ordner einhängen (Proxmox-Host, Beispiel Container 107)</h3>
-<pre><code>pct set 107 -mp0 /zpool/fotos,mp=/srv/fotos</code></pre>
-    <p>Bei unprivilegierten Containern muss der Dienst <code>unforget</code> die Dateien lesen und schreiben dürfen: <code>pct exec 107 -- id unforget</code> zeigt z. B. uid 999 / gid 996, am Host sind das 100999 / 100996 – <code>chown 100999:100996 /zpool/fotos</code>. Die ausführliche Anleitung (mit Prüfen und UID-Zuordnung) liegt als <code>LIESMICH.md</code> im Paket.</p>
-  </div>
-  <div class="dl">
-    <h3>3. Einrichten im Browser</h3>
-    <ol>
-      <li><code>http://&lt;Server-Adresse&gt;:8080</code> öffnen. Den Einrichtungs-Code zeigt <code>journalctl -u unforget | grep Einrichtungs-Code</code>. Das erste Konto ist Verwalter.</li>
-      <li><b>Einstellungen → Bibliothek:</b> Foto-Ordner hinzufügen, z. B. <code>/srv/fotos</code>.</li>
-      <li><b>Verwalten → Benutzer / Freigaben:</b> ein Konto je Person anlegen, jede bekommt ihre eigene Freigabe; gemeinsame Freigaben mit Rechten.</li>
-      <li><b>Handys verbinden:</b> Jede Person meldet sich an, öffnet „Handy verbinden …“ und scannt den Code mit Unforget am Handy.</li>
-    </ol>
-  </div>
-  <div class="dl">
-    <h3>Update und Sicherung</h3>
-    <ul>
-      <li><b>Update:</b> neues Paket laden, entpacken, <code>sh install.sh</code> – Daten, Konten und Freigaben bleiben.</li>
-      <li><b>Sichern:</b> <code>/var/lib/unforget</code> (Datenbank, Vorschaubilder, Konten) und deine Ordner unter <code>/srv</code>. Eingehängte Datasets sind nicht in der Proxmox-Sicherung des Containers – sichere sie selbst, z. B. mit ZFS-Snapshots.</li>
-    </ul>
-  </div>
+sh install.sh          # nur Server – oder: sh install.sh --nas (mit Freigaben im Windows-Explorer)</code></pre><button class="copy" type="button" data-done="Kopiert ✓" hidden>Kopieren</button></div>
+      <p class="note">SHA-256 von Version 0.4.0: <code>bfe837cf4ebc621391976dce52f1e15457e33ad0a3215a9cb5ced156d6fabbd3</code></p>
+      <p>Zeitzone prüfen: <code>timedatectl set-timezone Europe/Vienna</code> – sonst sind Aufnahmezeiten von Videos versetzt.</p>
+    </div>
+    <div class="dl">
+      <h3>2. Ordner einhängen (Proxmox-Host, Beispiel Container 107)</h3>
+      <div class="codebox"><pre><code>pct set 107 -mp0 /zpool/fotos,mp=/srv/fotos</code></pre><button class="copy" type="button" data-done="Kopiert ✓" hidden>Kopieren</button></div>
+      <p>Bei unprivilegierten Containern muss der Dienst <code>unforget</code> die Dateien lesen und schreiben dürfen: <code>pct exec 107 -- id unforget</code> zeigt z. B. uid 999 / gid 996, am Host sind das 100999 / 100996 – <code>chown 100999:100996 /zpool/fotos</code>. Die ausführliche Anleitung liegt als <code>LIESMICH.md</code> im Paket.</p>
+    </div>
+    <div class="dl">
+      <h3>3. Einrichten im Browser</h3>
+      <ol><li><code>http://&lt;Server-Adresse&gt;:8080</code> öffnen. Den Einrichtungs-Code zeigt <code>journalctl -u unforget | grep Einrichtungs-Code</code>. Das erste Konto ist Verwalter.</li><li><b>Einstellungen → Bibliothek:</b> Foto-Ordner hinzufügen, z. B. <code>/srv/fotos</code>.</li><li><b>Verwalten → Benutzer / Freigaben:</b> ein Konto je Person, jede bekommt ihre eigene Freigabe; gemeinsame Freigaben mit Rechten.</li><li><b>Handys verbinden:</b> Jede Person meldet sich an, öffnet „Handy verbinden …“ und scannt den Code mit Unforget am Handy.</li></ol>
+    </div>
+    <div class="dl">
+      <h3>Update und Sicherung</h3>
+      <ul><li><b>Update:</b> neues Paket laden, entpacken, <code>sh install.sh</code> – Daten, Konten und Freigaben bleiben.</li><li><b>Sichern:</b> <code>/var/lib/unforget</code> (Datenbank, Vorschaubilder, Konten) und deine Ordner unter <code>/srv</code>. Eingehängte Datasets sind nicht in der Proxmox-Sicherung des Containers – sichere sie selbst, z. B. mit ZFS-Snapshots.</li></ul>
+    </div>
+  </section>
 
-  <h2>Unforget im Vergleich</h2>
+  <section class="part" id="security">
+    <h2>Im eigenen Netz. <b>Unter deiner Kontrolle.</b></h2>
+    <p class="intro">Was der Server tut, was er nicht tut – und was du selbst übernimmst.</p>
+  <div class="cards">
+    <div><h3>Nur im eigenen Netz</h3><p>Der Server antwortet nur Adressen aus privaten Netzen (LAN, VPN). Weitere Netze gibst du ausdrücklich frei.</p></div>
+    <div><h3>Konten mit Prüfwert</h3><p>Passwörter speichert der Server nur als Prüfwert (argon2). Jede Person sieht nur ihre Fotos und die Freigaben, für die sie Rechte hat.</p></div>
+    <div><h3>Kein Konto bei uns</h3><p>Server, Konten und Daten liegen bei dir. Wir haben keinen Zugriff und bekommen nichts.</p></div>
+    <div><h3>Verschlüsselt vom Handy</h3><p>Die Handys sichern Ende-zu-Ende verschlüsselt (ChaCha20-Poly1305) direkt auf den Server.</p></div>
+  </div>
+  <div class="limits"><h3>Ehrlich gesagt</h3><ul><li><b>Deine Sicherung.</b> Der Server sichert die Handys – den Server selbst (<code>/var/lib/unforget</code>, <code>/srv</code>) sicherst du zusätzlich.</li><li><b>Kein Zugriff von unterwegs eingebaut.</b> Nur über dein eigenes VPN.</li><li><b>Linux-Container nötig.</b> Fertige NAS-Geräte ohne Container können den Server nicht ausführen.</li></ul></div>
+  </section>
+
+  <section class="part" id="compare">
+    <h2>Unforget im Vergleich</h2>
   <div class="cmp-wrap"><table class="cmp">
     <thead><tr><th></th><th class="us">Unforget</th><th>Cloud-Fotodienst</th><th>NAS-Foto-App</th><th>Dateimanager-App</th></tr></thead>
     <tbody>
@@ -109,9 +122,11 @@ sh install.sh --nas    # oder: Server und Freigaben im Windows-Explorer</code></
       <tr><th>Kosten</th><td class="us">Kostenlos, ohne Abo</td><td>Meist Abo ab einer Speichergröße</td><td>Kauf des NAS</td><td>Meist kostenlos</td></tr>
     </tbody>
   </table></div>
-  <p class="more">Typische Angaben für solche Dienste und Apps – im Einzelfall verschieden.</p>
+  <p class="note-s">Typische Angaben für solche Dienste und Apps – im Einzelfall verschieden.</p>
+  </section>
 
-  <h2>Häufige Fragen</h2>
+  <section class="part" id="faq">
+    <h2>Häufige Fragen</h2>
   <div class="faq">
     <details><summary>Brauche ich einen PC?</summary><p>Nein. Der Server übernimmt die Rolle des PCs: Die Handys sichern auf ihn, er erkennt Gesichter und Inhalte, bedient wird er im Browser. Die Windows-App kannst du zusätzlich nutzen, musst aber nicht.</p></details>
     <details><summary>Wo liegen meine Fotos?</summary><p>Am Handy bleiben sie, wo sie sind. Gesicherte Kopien liegen auf deinem Server in den Ordnern unter <code>/srv</code>, Datenbank und Vorschaubilder in <code>/var/lib/unforget</code>. Nichts liegt bei uns oder in einer Cloud.</p></details>
@@ -120,12 +135,12 @@ sh install.sh --nas    # oder: Server und Freigaben im Windows-Explorer</code></
     <details><summary>Was kann das Handy allein?</summary><p>Galerie mit bewegten Fotos, Karte, Alben und Bearbeiten; Dokumente mit Art, Betrag und Fristen und Volltextsuche; alle Dateien ansehen, ordnen und Text bearbeiten; Netzlaufwerke einbinden. Inhaltssuche und Texterkennung in Fotos gibt es am Handy als Zusatzpaket. Gesichter erkennt nur der Server oder PC.</p></details>
     <details><summary>Läuft das auf meinem NAS?</summary><p>Wenn es Linux-Container (z. B. Debian 12 auf x64) ausführen kann, ja. Fertige NAS-Geräte ohne Container laufen nicht als Unforget Server – am Handy kannst du sie aber als Netzlaufwerk einbinden.</p></details>
   </div>
+  </section>
 </main>
 
 <footer><div class="wrap">
-  <a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="impressum.html">Impressum</a><a href="mailto:support@mt-automation.at">support@mt-automation.at</a><br>
-  MT-Automation, Rauchenwarth, Österreich
+  <a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="impressum.html">Impressum</a><a href="mailto:support@mt-automation.at">support@mt-automation.at</a><br>MT-Automation, Rauchenwarth, Österreich
 </div></footer>
-<script src="dl.js?v=0.4.0" defer></script>
+<script src="site.js?v=0.4.0" defer></script>
 </body>
 </html>
