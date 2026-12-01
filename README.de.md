@@ -9,6 +9,7 @@ Galerie, Dokumente, Dateien und automatisches Sichern aufs eigene Gerät. Kosten
 <a href="https://github.com/SkaFUU/Unforget-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/SkaFUU/Unforget-Releases?label=Version" alt="Neueste Version"></a>
 <a href="https://github.com/SkaFUU/Unforget-Releases/releases"><img src="https://img.shields.io/github/downloads/SkaFUU/Unforget-Releases/total?label=Downloads" alt="Downloads"></a>
 <img src="https://img.shields.io/badge/Plattformen-Android%20%C2%B7%20Windows%20%C2%B7%20Linux-3557d4" alt="Plattformen: Android, Windows, Linux">
+<!-- play-badge --><!-- /play-badge -->
 </p>
 
 <p align="center"><a href="https://skafuu.github.io/Unforget-Releases/de.html">Website</a> ·
@@ -35,17 +36,31 @@ Gesichter erkennt nur der PC oder Server; am Handy sind Inhaltssuche und Texterk
 
 ## Schnellstart
 
-**Windows** – [`Unforget-Setup-0.4.0.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/Unforget-Setup-0.4.0.exe) laden und starten. Spätere Updates kommen in der App.
+**Windows** – [`Unforget-Setup-0.4.1.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.1/Unforget-Setup-0.4.1.exe) laden und starten. Spätere Updates kommen in der App.
 
-**Android** – [`Unforget-0.4.0-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/Unforget-0.4.0-arm64.apk) am Handy laden (Android 7 oder neuer, 64 Bit), öffnen und die Installation aus dieser Quelle erlauben. Google Play folgt, mit demselben Signaturschlüssel.
+<!-- play-android -->
+**Android** – [`Unforget-0.4.1-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.1/Unforget-0.4.1-arm64.apk) am Handy laden (Android 7 oder neuer, 64 Bit), öffnen und die Installation aus dieser Quelle erlauben. Google Play folgt, mit demselben Signaturschlüssel.
+<!-- /play-android -->
 
-**Linux-Server** (Debian 12, x64, als root):
+**Proxmox – eine Zeile** (empfohlen; in der Proxmox-Shell als root, Proxmox VE 8 oder 9):
 
 ```sh
-wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.0/unforget-server-linux-x64.tar.gz
-echo "bfe837cf4ebc621391976dce52f1e15457e33ad0a3215a9cb5ced156d6fabbd3  unforget-server-linux-x64.tar.gz" | sha256sum -c
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/Unforget-Releases/main/proxmox/unforget.sh)"
+```
+
+- **Ablauf:** Das Script legt einen Debian-12-Container mit Datenlaufwerk unter `/srv/nas` an und installiert das neueste Release mit geprüfter SHA-256. Am Ende zeigt es Adresse und Einrichtungs-Code. Wähle „Standard“ zum Bestätigen oder „Erweitert“ zum Selbst-Einstellen.
+- **Samba** ist zuerst aus; eingeschaltet wird es in Unforget unter Verwalten → Freigaben.
+- **Erst ansehen:** `curl -fsSLO …/proxmox/unforget.sh && less unforget.sh && bash unforget.sh`
+- **Update:** `unforget-update` im Container.
+- **Vorsicht:** Wer den Container löscht, löscht auch das Datenlaufwerk, außer es wird vorher abgehängt.
+
+**Linux-Server ohne Proxmox-Script** (Debian 12, x64, als root):
+
+```sh
+wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.1/unforget-server-linux-x64.tar.gz
+echo "51e44364366f0bd81be52917a7689df081f3023295136aff77c485754f212398  unforget-server-linux-x64.tar.gz" | sha256sum -c
 tar xzf unforget-server-linux-x64.tar.gz && cd unforget-server-*
-sh install.sh          # nur Server – oder: sh install.sh --nas (mit Freigaben im Windows-Explorer)
+sh install.sh          # nur Server – oder: sh install.sh --nas-off (Samba-Helfer, einschalten in Verwalten → Freigaben)
 ```
 
 Dann `http://<Server-Adresse>:8080` öffnen – Anleitung auf der [Server-Seite](https://skafuu.github.io/Unforget-Releases/server-de.html#install).
