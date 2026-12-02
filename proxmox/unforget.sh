@@ -8,6 +8,8 @@
 #   bash unforget.sh update <CT-Nummer>   neueste Version in einen bestehenden Unforget-Container (Daten bleiben);
 #                                         im Container geht dasselbe mit: unforget-update
 #   bash unforget.sh --dry-run            nur zeigen, was angelegt wuerde
+#   --lang de | --lang en                 Sprache der Ausgabe (sonst nach der Locale des Hosts: de* = Deutsch,
+#                                         sonst Englisch; auch UF_LANG=de|en)
 # Ohne Rueckfragen (Vorgaben per Umgebung): UF_YES=1 und UF_CTID, UF_HOSTNAME, UF_ROOT_STORAGE, UF_DISK, UF_CORES,
 #   UF_RAM, UF_UNPRIV, UF_BRIDGE, UF_IP (dhcp oder 192.168.1.20/24), UF_GW, UF_ONBOOT, UF_DATA (1/0), UF_DATA_SIZE,
 #   UF_DATA_STORAGE, UF_DATA_BACKUP (1/0). Paket aus Datei statt GitHub: UF_PKG=<pfad> UF_PKG_SHA256=<summe>.
@@ -16,7 +18,7 @@
 # (SHA-256 geprueft), Samba-Helfer einrichten (Samba bleibt AUS – einschalten in Unforget: Verwalten -> Freigaben),
 # optional ein Datenlaufwerk unter /srv/nas einhaengen und dem Dienst unforget uebergeben.
 # Was es NICHT tut: bestehende Container/VMs, Speicher, Netz, Firewall oder Sicherungs-Jobs aendern.
-# ACHTUNG: Wer den Container loescht, loescht auch das Datenlaufwerk – ausser es wird vorher abgehaengt
+# ACHTUNG: Wer den Container loescht, loescht auch das Datenlaufwerk – außer es wird vorher abgehaengt
 # (Container -> Ressourcen -> Einhaengepunkt -> Abhaengen).
 set -Eeuo pipefail
 
@@ -24,7 +26,23 @@ REPO="SkaFUU/Unforget-Releases"
 APP="Unforget"
 
 # ---------------------------------------------------------------- Ausgabe, Sprache
-if [[ "${LC_ALL:-}${LANG:-}" == de* ]]; then DE=1; else DE=0; fi
+# Durchgehend EINE Sprache (0.4.2): --lang de|en bzw. UF_LANG=de|en, sonst Deutsch bei deutscher Locale des Hosts,
+# sonst Englisch. Die Installation im Container bekommt dieselbe Sprache (UF_LANG) und redet nicht dazwischen.
+ARGS=()
+while (($#)); do
+  case "$1" in
+    --lang) UF_LANG="${2:-}"; shift 2 || shift ;;
+    --lang=*) UF_LANG="${1#*=}"; shift ;;
+    *) ARGS+=("$1"); shift ;;
+  esac
+done
+set -- "${ARGS[@]+"${ARGS[@]}"}"
+case "${UF_LANG:-}" in
+  de) DE=1 ;;
+  en) DE=0 ;;
+  *) if [[ "${LC_ALL:-}${LANG:-}" == de* ]]; then DE=1; else DE=0; fi ;;
+esac
+UFL=$([[ $DE == 1 ]] && echo de || echo en)
 # Sprache ist gemerkt; fuer alle Befehle eine Locale, die es immer gibt (sonst Perl-Warnungen von pct/pveam)
 export LC_ALL=C.UTF-8 LANG=C.UTF-8
 t() { if [[ $DE == 1 ]]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
@@ -58,9 +76,14 @@ write_updater() {
 # Daten (/var/lib/unforget), Freigaben (/srv) und Samba an/aus bleiben.
 #   unforget-update [--force]                       neueste Version (--force: auch wenn schon installiert)
 #   unforget-update --file <paket> --sha256 <summe>  aus einer Datei
+# Sprache: UF_LANG=de|en (vom Proxmox-Script durchgereicht), sonst nach der Locale (de* = Deutsch, sonst Englisch).
 set -eu
 REPO=SkaFUU/Unforget-Releases
 ASSET=unforget-server-linux-x64.tar.gz
+L=${UF_LANG:-}
+if [ -z "$L" ]; then case "${LC_ALL:-}${LANG:-}" in de*) L=de ;; *) L=en ;; esac; fi
+export UF_LANG=$L
+say() { if [ "$L" = en ]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
 FIRST=0; FORCE=0; FILE=""; SHA=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -68,37 +91,39 @@ while [ $# -gt 0 ]; do
     --force) FORCE=1 ;;
     --file) FILE="$2"; shift ;;
     --sha256) SHA="$2"; shift ;;
-    *) echo "unforget-update: unbekannt: $1" >&2; exit 2 ;;
+    *) say "unforget-update: unbekannt: $1" "unforget-update: unknown: $1" >&2; exit 2 ;;
   esac
   shift
 done
-[ "$(id -u)" = 0 ] || { echo "Bitte als root ausfuehren." >&2; exit 1; }
-command -v jq >/dev/null 2>&1 || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq jq curl ca-certificates >/dev/null; }
+[ "$(id -u)" = 0 ] || { say "Bitte als root ausführen." "Please run as root." >&2; exit 1; }
+command -v jq >/dev/null 2>&1 || { apt-get update -qq >/dev/null 2>&1 && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq jq curl ca-certificates >/dev/null 2>&1; }
 W=$(mktemp -d /var/tmp/unforget-update.XXXXXX)
 trap 'rm -rf "$W"' EXIT
 if [ -z "$FILE" ]; then
-  J=$(curl -fsSL -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO/releases/latest") || { echo "GitHub nicht erreichbar." >&2; exit 1; }
+  J=$(curl -fsSL -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO/releases/latest") || { say "GitHub nicht erreichbar." "GitHub not reachable." >&2; exit 1; }
   TAG=$(printf '%s' "$J" | jq -r '.tag_name')
   URL=$(printf '%s' "$J" | jq -r --arg n "$ASSET" '.assets[] | select(.name == $n) | .browser_download_url')
   SHA=$(printf '%s' "$J" | jq -r --arg n "$ASSET" '.assets[] | select(.name == $n) | .digest // empty' | sed 's/^sha256://')
-  [ -n "$URL" ] || { echo "Im Release $TAG fehlt $ASSET." >&2; exit 1; }
-  [ -n "$SHA" ] || { echo "Im Release $TAG fehlt die Pruefsumme (digest) fuer $ASSET – Abbruch." >&2; exit 1; }
+  [ -n "$URL" ] || { say "Im Release $TAG fehlt $ASSET." "Release $TAG lacks $ASSET." >&2; exit 1; }
+  [ -n "$SHA" ] || { say "Im Release $TAG fehlt die Prüfsumme für $ASSET – Abbruch." "Release $TAG lacks the checksum for $ASSET – aborted." >&2; exit 1; }
   NOW=$(cat /opt/unforget/VERSION 2>/dev/null || true)
   NEW=${TAG#v}
   # nur nach oben: gleich oder neuer installiert -> nichts tun (--force installiert trotzdem)
   if [ "$FIRST" = 0 ] && [ "$FORCE" = 0 ] && [ -n "$NOW" ] && [ "$(printf '%s\n%s\n' "$NOW" "$NEW" | sort -V | tail -1)" = "$NOW" ]; then
-    echo "Unforget $NOW ist installiert, neuestes Release ist $NEW – nichts zu tun (erzwingen: unforget-update --force)."
+    say "Unforget $NOW ist installiert, neuestes Release ist $NEW – nichts zu tun (erzwingen: unforget-update --force)." "Unforget $NOW is installed, latest release is $NEW – nothing to do (force: unforget-update --force)."
     exit 0
   fi
-  echo "Lade Unforget $TAG …"
+  say "Lade Unforget $TAG …" "Downloading Unforget $TAG …"
   curl -fL --retry 3 --progress-bar -o "$W/$ASSET" "$URL"
   FILE="$W/$ASSET"
 fi
-[ -n "$SHA" ] || { echo "--sha256 fehlt" >&2; exit 1; }
-echo "$SHA  $FILE" | sha256sum -c --quiet - || { echo "Pruefsumme stimmt nicht – Abbruch, nichts installiert." >&2; exit 1; }
-echo "Pruefsumme ok."
+[ -n "$SHA" ] || { say "--sha256 fehlt" "--sha256 missing" >&2; exit 1; }
+echo "$SHA  $FILE" | sha256sum -c --quiet - >/dev/null 2>&1 || { say "Prüfsumme stimmt nicht – Abbruch, nichts installiert." "Checksum does not match – aborted, nothing installed." >&2; exit 1; }
+say "Prüfsumme ok." "Checksum ok."
 tar xzf "$FILE" -C "$W"
 cd "$W"/unforget-server-*/
+# ohne eigene Zusammenfassung (das Proxmox-Script sagt am Ende, wie es weitergeht)
+export UF_QUIET=${UF_QUIET:-}
 if [ "$FIRST" = 1 ]; then
   # ab 0.4.1: Samba-Helfer einrichten, Samba aus (Schalter in der Oberflaeche); 0.4.0 kennt nur --nas (Samba an)
   if grep -q -- '--nas-off' install.sh; then sh install.sh --nas-off; else sh install.sh --nas; fi
@@ -200,7 +225,7 @@ advanced() {
     done
   fi
   if ask_yesno "$(t "Beim Start von Proxmox mitstarten?" "Start together with Proxmox?")" yes; then ONBOOT=1; else ONBOOT=0; fi
-  if ask_yesno "$(t "Datenlaufwerk für Fotos und Freigaben anlegen? Es wird unter /srv/nas eingehängt und lässt sich später im Proxmox-GUI vergrößern.\n\nACHTUNG: Wer den Container löscht, löscht auch dieses Laufwerk – ausser es wird vorher abgehängt." "Create a data drive for photos and shares? It is mounted at /srv/nas and can be enlarged later in the Proxmox GUI.\n\nNOTE: deleting the container also deletes this drive – unless it is detached first.")" yes; then
+  if ask_yesno "$(t "Datenlaufwerk für Fotos und Freigaben anlegen? Es wird unter /srv/nas eingehängt und lässt sich später im Proxmox-GUI vergrößern.\n\nACHTUNG: Wer den Container löscht, löscht auch dieses Laufwerk – außer es wird vorher abgehängt." "Create a data drive for photos and shares? It is mounted at /srv/nas and can be enlarged later in the Proxmox GUI.\n\nNOTE: deleting the container also deletes this drive – unless it is detached first.")" yes; then
     DATA=1
     DATA_ST=$(ask_storage "$(t "Speicher für das Datenlaufwerk:" "Storage for the data drive:")" "$DATA_ST")
     while :; do x=$(ask_input "$(t "Größe des Datenlaufwerks in GB:" "Size of the data drive in GB:")" "$DATA_SIZE"); num "$x" 1 1000000 && { DATA_SIZE=$x; break; }; done
@@ -213,15 +238,16 @@ advanced() {
 summary() {
   local ipt="$IP"; [[ $IP != dhcp ]] && ipt="$IP, Gateway $GW"
   local dt; if [[ $DATA == 1 ]]; then dt="${DATA_SIZE} GB $(t "auf" "on") $DATA_ST → /srv/nas ($(t "Sicherung" "backup"): $([[ $DATA_BACKUP == 1 ]] && t "ja" "yes" || t "nein" "no"))"; else dt="$(t "keins" "none")"; fi
-  printf '%s\n' \
-    "CT-ID:          $CTID" \
-    "Hostname:       $HN" \
-    "$(t "System" "System"):         ${DISK} GB $(t "auf" "on") $ROOT_ST, Debian 12, $([[ $UNPRIV == 1 ]] && t "unprivilegiert" "unprivileged" || t "privilegiert" "privileged")" \
-    "$(t "Kerne/RAM" "Cores/RAM"):      $CORES / $RAM MB" \
-    "$(t "Netz" "Network"):           $BRIDGE, $ipt" \
-    "$(t "Autostart" "Autostart"):      $([[ $ONBOOT == 1 ]] && t "ja" "yes" || t "nein" "no")" \
-    "$(t "Datenlaufwerk" "Data drive"):  $dt" \
-    "Samba:          $(t "aus (einschalten in Unforget: Verwalten → Freigaben)" "off (switch on in Unforget: Manage → Shares)")"
+  # Beschriftung links bündig auf eine Breite (beide Sprachen)
+  local row; row() { printf '%-15s %s\n' "$1:" "$2"; }
+  row "CT-ID" "$CTID"
+  row "Hostname" "$HN"
+  row "$(t "System" "System")" "${DISK} GB $(t "auf" "on") $ROOT_ST, Debian 12, $([[ $UNPRIV == 1 ]] && t "unprivilegiert" "unprivileged" || t "privilegiert" "privileged")"
+  row "$(t "Kerne/RAM" "Cores/RAM")" "$CORES / $RAM MB"
+  row "$(t "Netz" "Network")" "$BRIDGE, $ipt"
+  row "$(t "Autostart" "Autostart")" "$([[ $ONBOOT == 1 ]] && t "ja" "yes" || t "nein" "no")"
+  row "$(t "Datenlaufwerk" "Data drive")" "$dt"
+  row "Samba" "$(t "aus (einschalten in Unforget: Verwalten → Freigaben)" "off (switch on in Unforget: Manage → Shares)")"
 }
 
 validate() {
@@ -263,7 +289,7 @@ template() {
 }
 
 # ---------------------------------------------------------------- Im Container
-cexec() { pct exec "$CTID" -- env LANG=C.UTF-8 LC_ALL=C.UTF-8 "$@"; }
+cexec() { pct exec "$CTID" -- env LANG=C.UTF-8 LC_ALL=C.UTF-8 UF_LANG="$UFL" UF_QUIET=1 "$@"; }
 
 wait_net() {
   local ip=""
@@ -312,7 +338,7 @@ create() {
   [[ $DATA == 1 ]] && args+=(--mp0 "$DATA_ST:$DATA_SIZE,mp=/srv/nas,backup=$DATA_BACKUP")
   if [[ "$dry" == dry ]]; then
     ok "$(t "Trockenlauf – angelegt würde:" "Dry run – would create:")"
-    echo "   pct create $CTID <debian-12-vorlage> ${args[*]}"
+    echo "   pct create $CTID $(t "<debian-12-vorlage>" "<debian-12-template>") ${args[*]}"
     exit 0
   fi
   template
@@ -325,7 +351,8 @@ create() {
   wait_net
   ok "$(t "Netz" "Network"): $CTIP"
   info "$(t "Grundpakete …" "Base packages …")"
-  cexec sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates jq >/dev/null'
+  cexec sh -c 'apt-get update -qq >/dev/null 2>&1 && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates jq >/dev/null 2>&1' \
+    || die "$(t "Grundpakete ließen sich nicht installieren (Internet im Container?)." "Base packages could not be installed (internet in the container?).")"
   info "$(t "Installiere Unforget (neuestes Release) …" "Installing Unforget (latest release) …")"
   install_unforget --first
   if [[ $DATA == 1 ]]; then
@@ -335,14 +362,15 @@ create() {
   fi
   cexec systemctl is-active --quiet unforget || die "$(t "Der Dienst unforget läuft nicht (pct exec $CTID -- journalctl -u unforget)." "The unforget service is not running (pct exec $CTID -- journalctl -u unforget).")"
   CREATED=""   # fertig: bei spaeteren Fehlern nichts mehr loeschen
-  local code; code=$(cexec sh -c "journalctl -u unforget --no-pager 2>/dev/null | grep -o 'Einrichtungs-Code[^\"]*' | tail -1" || true)
+  # nur der Code selbst (die Zeile im Journal ist deutsch); Beschriftung in der gewählten Sprache
+  local code; code=$(cexec sh -c "journalctl -u unforget --no-pager 2>/dev/null | sed -n 's/.*Einrichtungs-Code: *\([A-Za-z0-9-]*\).*/\1/p' | tail -1" || true)
   local ver; ver=$(cexec cat /opt/unforget/VERSION 2>/dev/null || true)
   local smb; smb=$(cexec systemctl is-active smbd 2>/dev/null || true)
   echo
   ok "${B}$(t "Fertig" "Done"): Unforget ${ver} $(t "läuft in Container" "runs in container") $CTID.${N}"
   echo
   echo "   $(t "Im Browser öffnen" "Open in the browser"):   ${B}http://$CTIP:8080${N}"
-  [[ -n "$code" ]] && echo "   $code"
+  [[ -n "$code" ]] && echo "   $(t "Einrichtungs-Code" "Setup code"):   ${B}$code${N}"
   echo
   echo "   $(t "Nächste Schritte" "Next steps"):"
   echo "   1. $(t "Einrichtungs-Code eingeben, Name und Passwort wählen – das erste Konto ist Verwalter." "Enter the setup code, choose a name and password – the first account is the administrator.")"
@@ -359,7 +387,7 @@ create() {
   fi
   echo "   $(t "Update später" "Update later"):  bash unforget.sh update $CTID   $(t "oder im Container" "or in the container"): unforget-update"
   echo
-  [[ $DATA == 1 ]] && warn "$(t "Wer den Container löscht, löscht auch das Datenlaufwerk – ausser es wird vorher abgehängt." "Deleting the container also deletes the data drive – unless it is detached first.")"
+  [[ $DATA == 1 ]] && warn "$(t "Wer den Container löscht, löscht auch das Datenlaufwerk – außer es wird vorher abgehängt." "Deleting the container also deletes the data drive – unless it is detached first.")"
   [[ $DATA == 1 && $DATA_BACKUP == 0 ]] && warn "$(t "Das Datenlaufwerk ist nicht in der Proxmox-Sicherung – sichere es getrennt (z. B. ZFS-Snapshots)." "The data drive is not in Proxmox backups – back it up separately (e.g. ZFS snapshots).")"
   return 0
 }
