@@ -36,10 +36,10 @@ Gesichter erkennt nur der PC oder Server; am Handy sind Inhaltssuche und Texterk
 
 ## Schnellstart
 
-**Windows** – [`Unforget-Setup-0.4.4.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.4/Unforget-Setup-0.4.4.exe) laden und starten. Spätere Updates kommen in der App.
+**Windows** – [`Unforget-Setup-0.4.5.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.5/Unforget-Setup-0.4.5.exe) laden und starten. Spätere Updates kommen in der App.
 
 <!-- play-android -->
-**Android** – [`Unforget-0.4.4-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.4/Unforget-0.4.4-arm64.apk) am Handy laden (Android 7 oder neuer, 64 Bit), öffnen und die Installation aus dieser Quelle erlauben. Google Play folgt, mit demselben Signaturschlüssel.
+**Android** – [`Unforget-0.4.5-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.5/Unforget-0.4.5-arm64.apk) am Handy laden (Android 7 oder neuer, 64 Bit), öffnen und die Installation aus dieser Quelle erlauben. Google Play folgt, mit demselben Signaturschlüssel.
 <!-- /play-android -->
 
 **Proxmox – eine Zeile** (empfohlen; in der Proxmox-Shell als root, Proxmox VE 8 oder 9):
@@ -57,8 +57,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/Unforget-Releases
 **Linux-Server ohne Proxmox-Script** (Debian 12, x64, als root):
 
 ```sh
-wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.4/unforget-server-linux-x64.tar.gz
-echo "f11883e01100f88290eeacd83b7d7bb898a09d890be34dc8f859efb84862c2e5  unforget-server-linux-x64.tar.gz" | sha256sum -c
+wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.5/unforget-server-linux-x64.tar.gz
+echo "f2b7c3021838d6ad91de44e2d97940d26332c447e61017b5b6bca61d79dd500d  unforget-server-linux-x64.tar.gz" | sha256sum -c
 tar xzf unforget-server-linux-x64.tar.gz && cd unforget-server-*
 sh install.sh          # nur Server – oder: sh install.sh --nas-off (Samba-Helfer, einschalten in Verwalten → Freigaben)
 ```
