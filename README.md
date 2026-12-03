@@ -36,10 +36,10 @@ Faces are recognized on the PC or server only; on the phone, content search and 
 
 ## Quick start
 
-**Windows** – download [`Unforget-Setup-0.4.3.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.3/Unforget-Setup-0.4.3.exe) and run it. Later updates come from within the app.
+**Windows** – download [`Unforget-Setup-0.4.4.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.4/Unforget-Setup-0.4.4.exe) and run it. Later updates come from within the app.
 
 <!-- play-android -->
-**Android** – download [`Unforget-0.4.3-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.3/Unforget-0.4.3-arm64.apk) on the phone (Android 7 or newer, 64-bit), open it and allow installing from this source. Google Play is to follow; it uses the same signing key.
+**Android** – download [`Unforget-0.4.4-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.4/Unforget-0.4.4-arm64.apk) on the phone (Android 7 or newer, 64-bit), open it and allow installing from this source. Google Play is to follow; it uses the same signing key.
 <!-- /play-android -->
 
 **Proxmox – one line** (recommended; in the Proxmox shell as root, Proxmox VE 8 or 9):
@@ -57,8 +57,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/Unforget-Releases
 **Linux server without the Proxmox script** (Debian 12, x64, as root):
 
 ```sh
-wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.3/unforget-server-linux-x64.tar.gz
-echo "0d0c62acbe239bfeed13b8cba1d80eb7c6b7e65230548acaa5816517565e469f  unforget-server-linux-x64.tar.gz" | sha256sum -c
+wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.4/unforget-server-linux-x64.tar.gz
+echo "f11883e01100f88290eeacd83b7d7bb898a09d890be34dc8f859efb84862c2e5  unforget-server-linux-x64.tar.gz" | sha256sum -c
 tar xzf unforget-server-linux-x64.tar.gz && cd unforget-server-*
 sh install.sh          # server only – or: sh install.sh --nas-off (Samba helper, switch on in Manage → Shares)
 ```
