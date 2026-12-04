@@ -198,8 +198,17 @@ if [ -z "$FILE" ]; then
   [ -n "$URL" ] || fail download "Im Release $NEW fehlt das Server-Paket." "Release $NEW lacks the server package."
   case "$SHA" in ????????????????????????????????????????????????????????????????) ;; *) fail checksum "Im Release $NEW fehlt die Prüfsumme – Abbruch, nichts installiert." "Release $NEW lacks the checksum – aborted, nothing installed." ;; esac
   case "$URL" in "$PKG_BASE"*) ;; *) fail url "Paket-Adresse nicht erlaubt: $URL" "Package address not allowed: $URL" ;; esac
+  # ist $1 neuer als $2? wie sort -V, aber Vorabstand < Freigabe (1.0.0-rc.1 < 1.0.0; sort -V sortiert das umgekehrt)
+  ver_newer() {
+    local a=${1%%-*} b=${2%%-*}
+    if [ "$a" != "$b" ]; then [ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | tail -1)" = "$a" ]; return; fi
+    [ "$1" = "$2" ] && return 1
+    case "$1" in *-*) ;; *) return 0 ;; esac
+    case "$2" in *-*) ;; *) return 1 ;; esac
+    [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]
+  }
   # nur nach oben: gleich oder neuer installiert -> nichts tun (--force installiert trotzdem)
-  if [ "$FIRST" = 0 ] && [ "$FORCE" = 0 ] && [ -n "$NOW" ] && [ "$(printf '%s\n%s\n' "$NOW" "$NEW" | sort -V | tail -1)" = "$NOW" ]; then
+  if [ "$FIRST" = 0 ] && [ "$FORCE" = 0 ] && [ -n "$NOW" ] && ! ver_newer "$NEW" "$NOW"; then
     state current none
     say "Unforget $NOW ist installiert, neuestes Release ist $NEW – nichts zu tun (erzwingen: unforget-update --force)." "Unforget $NOW is installed, latest release is $NEW – nothing to do (force: unforget-update --force)."
     exit 0
@@ -571,7 +580,7 @@ create() {
   echo
   echo "   $(t "Nächste Schritte" "Next steps"):"
   echo "   1. $(t "Einrichtungs-Code eingeben, Name und Passwort wählen – das erste Konto ist Verwalter." "Enter the setup code, choose a name and password – the first account is the administrator.")"
-  echo "   2. $(t "Verwalten → Benutzer: ein Konto je Person." "Manage → Users: one account per person.")"
+  echo "   2. $(t "Verwalten → Benutzer: ein Benutzer je Person." "Manage → Users: one user per person.")"
   if [[ $DATA == 1 ]]; then
     echo "   3. $(t "Verwalten → Freigaben: z. B. /srv/nas/public, Rechte je Benutzer." "Manage → Shares: e.g. /srv/nas/public, rights per user.")"
   else

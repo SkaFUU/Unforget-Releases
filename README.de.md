@@ -15,6 +15,7 @@ Galerie, Dokumente, Dateien und automatisches Sichern aufs eigene Gerät. Kosten
 <p align="center"><a href="https://skafuu.github.io/Unforget-Releases/de.html">Website</a> ·
 <a href="https://github.com/SkaFUU/Unforget-Releases/releases/latest">Herunterladen</a> ·
 <a href="https://skafuu.github.io/Unforget-Releases/server-de.html">Server</a> ·
+<a href="https://skafuu.github.io/Unforget-Releases/anleitung.html">Anleitung</a> ·
 <a href="https://skafuu.github.io/Unforget-Releases/datenschutz.html">Datenschutz</a> ·
 <a href="README.md">English</a></p>
 
@@ -29,17 +30,17 @@ Galerie, Dokumente, Dateien und automatisches Sichern aufs eigene Gerät. Kosten
 - **Dokumente:** Rechnungen, Kassenbons, Verträge und Garantien – Unforget erkennt Art, Datum, Betrag und Absender und zeigt, was demnächst fällig ist. Volltextsuche, auch in Scans.
 - **Dateien & Speicher:** alle Dateien des Handys; Fotos, Videos, PDF und Text ansehen, Textdateien bearbeiten. **Platz schaffen** entfernt vom Handy nur, was nachweislich auf deinem PC oder Server liegt.
 - **Sichern aufs eigene Gerät:** einmal QR-Code scannen – neue Fotos und die Ordner, die du wählst, gehen von selbst auf deinen PC oder Server, im eigenen WLAN, Ende-zu-Ende verschlüsselt.
-- **Unforget Server:** für Linux-Rechner, Proxmox oder ein NAS mit Linux-Containern – ein Konto je Person, Freigaben im Windows-Explorer, bedient im Browser.
+- **Unforget Server:** für Linux-Rechner, Proxmox oder ein NAS mit Linux-Containern – ein Benutzer je Person, Freigaben im Windows-Explorer, bedient im Browser.
 - **Privat:** keine Cloud, kein Konto bei uns, keine Werbung, keine Analyse. Online-Funktionen (Kartenhintergrund, Ortsnamen, Zusatzpakete) sind gekennzeichnet und anfangs aus.
 
 Gesichter erkennt nur der PC oder Server; am Handy sind Inhaltssuche und Texterkennung in Fotos Zusatzpakete zum Herunterladen.
 
 ## Schnellstart
 
-**Windows** – [`Unforget-Setup-0.4.5.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.5/Unforget-Setup-0.4.5.exe) laden und starten. Spätere Updates kommen in der App.
+**Windows** – [`Unforget-Setup-1.0.0.exe`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v1.0.0/Unforget-Setup-1.0.0.exe) laden und starten. Spätere Updates kommen in der App.
 
 <!-- play-android -->
-**Android** – [`Unforget-0.4.5-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.5/Unforget-0.4.5-arm64.apk) am Handy laden (Android 7 oder neuer, 64 Bit), öffnen und die Installation aus dieser Quelle erlauben. Google Play folgt, mit demselben Signaturschlüssel.
+**Android** – [`Unforget-1.0.0-arm64.apk`](https://github.com/SkaFUU/Unforget-Releases/releases/download/v1.0.0/Unforget-1.0.0-arm64.apk) am Handy laden (Android 7 oder neuer, 64 Bit), öffnen und die Installation aus dieser Quelle erlauben. Google Play folgt, mit demselben Signaturschlüssel.
 <!-- /play-android -->
 
 **Proxmox – eine Zeile** (empfohlen; in der Proxmox-Shell als root, Proxmox VE 8 oder 9):
@@ -57,8 +58,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/SkaFUU/Unforget-Releases
 **Linux-Server ohne Proxmox-Script** (Debian 12, x64, als root):
 
 ```sh
-wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v0.4.5/unforget-server-linux-x64.tar.gz
-echo "f2b7c3021838d6ad91de44e2d97940d26332c447e61017b5b6bca61d79dd500d  unforget-server-linux-x64.tar.gz" | sha256sum -c
+wget https://github.com/SkaFUU/Unforget-Releases/releases/download/v1.0.0/unforget-server-linux-x64.tar.gz
+echo "7c6a750c0a322c5556e954f47096d5b605294b5368d43fb392b7927cecb037ea  unforget-server-linux-x64.tar.gz" | sha256sum -c
 tar xzf unforget-server-linux-x64.tar.gz && cd unforget-server-*
 sh install.sh          # nur Server – oder: sh install.sh --nas-off (Samba-Helfer, einschalten in Verwalten → Freigaben)
 ```
@@ -76,7 +77,7 @@ Dann `http://<Server-Adresse>:8080` öffnen – Anleitung auf der [Server-Seite]
 </tr>
 <tr>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/de/p-dokumente-dunkel.webp"><img src="img/de/p-dokumente-hell.webp" width="240" alt="Dokumente mit Art, Betrag und Frist (erfundene Beispiele)"></picture><br><sub>Dokumente mit Fristen</sub></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/de/s-benutzer-dunkel.webp"><img src="img/de/s-benutzer-hell.webp" alt="Benutzer am Unforget Server (Testkonten)"></picture><br><sub>Unforget Server: ein Konto je Person</sub></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="img/de/s-benutzer-dunkel.webp"><img src="img/de/s-benutzer-hell.webp" alt="Benutzer am Unforget Server (Testbenutzer)"></picture><br><sub>Unforget Server: ein Benutzer je Person</sub></td>
 </tr>
 </table>
 
@@ -84,6 +85,7 @@ Alle Bilder zeigen nur Testdaten.
 
 ## Mehr
 
+- Schritt für Schritt: [Anleitung](https://skafuu.github.io/Unforget-Releases/anleitung.html) – PC, Handy, Server, Netzlaufwerk, Updates, wenn etwas nicht geht
 - Fragen: [häufige Fragen auf der Website](https://skafuu.github.io/Unforget-Releases/de.html#faq) · [Roadmap](https://skafuu.github.io/Unforget-Releases/de.html#roadmap)
 - Probleme und Rückmeldungen: [support@mt-automation.at](mailto:support@mt-automation.at)
 - [Datenschutz](https://skafuu.github.io/Unforget-Releases/datenschutz.html) · [Impressum](https://skafuu.github.io/Unforget-Releases/impressum.html) · [Nutzungsbedingungen](https://skafuu.github.io/Unforget-Releases/nutzungsbedingungen.html)
